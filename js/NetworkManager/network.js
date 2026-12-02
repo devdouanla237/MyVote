@@ -1,4 +1,5 @@
-import Peer from "peerjs";
+import Peer from 'peerjs';
+
 
 class NetworkManager {
 
