@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Test réseau P2P — T1.1 à T1.7</title>
+
+    <style>:root{--bg:#f6f7fb;--surface:#fff;--text:#111827;--muted:#5b6477;--border:#e3e6ef;--primary:#4f46e5;--on-primary:#fff;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--send:#4f46e5;--recv:#0d9488}@media (prefers-color-scheme:dark){:root{--bg:#0e1220;--surface:#171c2e;--text:#f3f4f8;--muted:#a3abbe;--border:#2a3150;--primary:#8b8dff;--on-primary:#0e1220;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--send:#8b8dff;--recv:#2dd4bf}}*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}h1{margin:0 0 4px;font-size:1.4rem}h2{margin:0 0 10px;font-size:1.05rem}.hint{color:var(--muted);margin:0 0 14px;font-size:.85rem}.grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;max-width:1200px;margin:0 auto;display:grid}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}.wide{grid-column:1/-1}.row{flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;display:flex}label{color:var(--muted);font-size:.85rem}input[type=text],input[type=number],select{border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;border-radius:8px;padding:7px 10px}input[type=number]{width:70px}#sessionId{letter-spacing:.08em;width:130px;font-family:ui-monospace,Menlo,Consolas,monospace}button{border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;border-radius:8px;padding:7px 12px}button:hover:not(:disabled){border-color:var(--primary)}button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}button:disabled{opacity:.45;cursor:not-allowed}.status{align-items:center;gap:6px;font-weight:600;display:inline-flex}.dot{background:var(--muted);border-radius:50%;width:10px;height:10px}.dot.ok{background:var(--ok)}.dot.wait{background:var(--warn)}.dot.bad{background:var(--bad)}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{text-align:left;border-bottom:1px solid var(--border);padding:5px 6px}th{color:var(--muted);font-weight:600}.tag{border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:1px 6px;font-size:.7rem}.scroll{max-height:220px;overflow:auto}#logs{background:var(--bg);border:1px solid var(--border);white-space:pre-wrap;word-break:break-word;border-radius:8px;height:340px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;overflow:auto}.line.ok{color:var(--ok)}.line.warn{color:var(--warn)}.line.error{color:var(--bad)}.line.send{color:var(--send)}.line.recv{color:var(--recv)}.line.info{color:var(--muted)}</style>
+
+  <script type="module" crossorigin src="../../assets/src/test/demo_network1-Cc5M5OCx.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="../../assets/host-Ck8fe9Ta.js">
+  <link rel="modulepreload" crossorigin href="../../assets/join-DBAvH_DT.js">
+  <link rel="modulepreload" crossorigin href="../../assets/mesh-BKQH3s4L.js">
+</head>
+
+<body>
+
+    <h1>Test réseau P2P — T1.1 à T1.7</h1>
+
+    <p class="hint">
+        Ouvre cette page dans 3 onglets : un organisateur, puis deux électeurs avec le même Session ID.
+        Le réseau PeerJS est celui de <code>host.js</code> (instance partagée).
+    </p>
+
+    <div class="grid">
+
+        <!-- ============================================================ SESSION -->
+        <section class="card">
+
+            <h2>1. Session</h2>
+
+            <div class="row">
+
+                <label><input type="radio" name="role" value="host" checked> Organisateur (hôte)</label>
+
+                <label><input type="radio" name="role" value="voter"> Électeur</label>
+
+            </div>
+
+            <div class="row">
+
+                <label for="sessionId">Session ID</label>
+
+                <input type="text" id="sessionId" maxlength="8" placeholder="TEST1234" autocomplete="off">
+
+                <button id="generate" type="button">Générer</button>
+
+                <button id="copy" type="button">Copier</button>
+
+            </div>
+
+            <div class="row">
+
+                <label>PING toutes les <input type="number" id="heartbeat" value="5" min="1"> s</label>
+
+                <label>silence max <input type="number" id="timeout" value="10" min="2"> s</label>
+
+            </div>
+
+            <div class="row">
+
+                <button id="start" class="primary" type="button">Héberger</button>
+
+                <button id="quit" type="button">Quitter (recharge la page)</button>
+
+            </div>
+
+            <div class="row">
+
+                <span class="status"><span class="dot" id="dot"></span><span id="statusText">Non démarré</span></span>
+
+            </div>
+
+            <div class="mono">Mon ID : <strong id="myId">—</strong></div>
+
+        </section>
+
+        <!-- ============================================================== PAIRS -->
+        <section class="card">
+
+            <h2>2. Voisins connectés (<span id="peerCount">0</span>)</h2>
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr><th>Pair</th><th></th><th></th></tr>
+                    </thead>
+
+                    <tbody id="peers">
+                        <tr><td colspan="3" class="hint">Aucun voisin.</td></tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="hint">« Fermer » coupe la connexion : le reconnecteur (T1.6) tente alors 3 fois de la rétablir.</p>
+
+        </section>
+
+        <!-- ============================================================ MESSAGES -->
+        <section class="card">
+
+            <h2>3. Messages (T1.5)</h2>
+
+            <div class="row">
+
+                <label for="target">Destinataire</label>
+
+                <select id="target">
+                    <option value="all">Tous les voisins</option>
+                </select>
+
+            </div>
+
+            <div class="row">
+
+                <button id="vote" type="button" disabled>Vote factice (BALLOT_BLOCK)</button>
+
+                <button id="voteTwice" type="button" disabled>Même vote envoyé 2 fois</button>
+
+            </div>
+
+            <div class="row">
+
+                <button id="badJson" type="button" disabled>JSON invalide</button>
+
+                <button id="badType" type="button" disabled>Type inconnu</button>
+
+                <button id="noPayload" type="button" disabled>Sans payload</button>
+
+            </div>
+
+            <div class="row">
+
+                <label><input type="checkbox" id="relay" checked> Rediffuser les blocs reçus (une fois)</label>
+
+            </div>
+
+            <p class="hint">
+                Les 3 derniers boutons envoient des messages défectueux : le récepteur doit les rejeter
+                dans son journal sans planter. Le doublon ne doit être traité qu'une fois.
+            </p>
+
+        </section>
+
+        <!-- ============================================================ REGISTRE -->
+        <section class="card">
+
+            <h2>4. Registre simulé (T1.7) : <span id="ledgerLength">0</span> bloc(s)</h2>
+
+            <div class="row">
+
+                <label>Ajouter <input type="number" id="fillCount" value="10" min="1" max="500"> blocs factices</label>
+
+                <button id="fill" type="button">Ajouter</button>
+
+            </div>
+
+            <div class="row">
+
+                <button id="syncNow" type="button" disabled>Demander la synchro au pair choisi</button>
+
+            </div>
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr><th>#</th><th>tokenHash</th><th>prevHash</th><th>reçu</th></tr>
+                    </thead>
+
+                    <tbody id="ledgerRows"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="hint">
+                Astuce : sur l'hôte, ajoute 25 blocs, puis fais rejoindre un électeur : il doit les recevoir
+                en 2 lots (20 + 5). Seuls les 50 derniers blocs sont affichés.
+            </p>
+
+        </section>
+
+        <!-- ============================================================== JOURNAL -->
+        <section class="card wide">
+
+            <h2>5. Journal</h2>
+
+            <div class="row">
+
+                <label><input type="checkbox" id="showPing"> Afficher les PING</label>
+
+                <label><input type="checkbox" id="autoscroll" checked> Défilement automatique</label>
+
+                <button id="clearLogs" type="button">Vider</button>
+
+            </div>
+
+            <div id="logs"></div>
+
+        </section>
+
+    </div>
+
+    <!--
+        Les modules sont supposés dans js/NetworkManager/ (comme la page précédente).
+        network.js importe "peerjs" : sers la page avec ton serveur de développement
+        (Vite, etc.), comme pour l'ancienne page de test.
+    -->
+
+</body>
+
+</html>

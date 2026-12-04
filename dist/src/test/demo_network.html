@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Test NetworkManager</title>
+
+  <script type="module" crossorigin src="../../assets/src/test/demo_network-J_Mwhdzl.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="../../assets/host-Ck8fe9Ta.js">
+</head>
+
+<body>
+
+    <h1>Test du réseau P2P</h1>
+
+    <section>
+
+        <h2>Initialisation</h2>
+
+        <button id="start">
+            Démarrer
+        </button>
+
+        <button id="destroy">
+            Détruire
+        </button>
+
+        <p>
+            Mon ID :
+            <strong id="myId">Non connecté</strong>
+        </p>
+
+    </section>
+
+
+    <hr>
+
+
+    <section>
+
+        <h2>Connexion à un participant</h2>
+
+        <input
+            type="text"
+            id="peerId"
+            placeholder="Identifiant du pair"
+        >
+
+        <button id="connect">
+            Se connecter
+        </button>
+
+    </section>
+
+
+    <hr>
+
+
+    <section>
+
+        <h2>Envoyer un message</h2>
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Votre message"
+        >
+
+        <button id="send">
+            Envoyer
+        </button>
+
+    </section>
+
+
+    <hr>
+
+
+    <section>
+
+        <h2>Journal des événements</h2>
+
+        <div id="logs"></div>
+
+    </section>
+    <section>
+
+    <h2>Héberger une session</h2>
+
+    <input
+        type="text"
+        id="sessionId"
+        placeholder="Exemple : TEST1234"
+    >
+
+    <button id="hostButton">
+        Héberger
+    </button>
+
+    <div id="hostLog"></div>
+
+</section>
+
+
+
+</body>
+
+</html>

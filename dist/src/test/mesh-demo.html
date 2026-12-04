@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1.4 — Test du maillage P2P</title>
+<style>:root{--bg:#f6f7f9;--card:#fff;--fg:#1b1f24;--muted:#6b7280;--ok:#16a34a;--ko:#dc2626;--warn:#d97706;--bd:#e5e7eb}@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--fg:#e6e8eb;--muted:#9aa3af;--bd:#2a3039}}*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);margin:0;font:15px/1.5 system-ui,sans-serif}main{gap:16px;max-width:860px;margin:0 auto;padding:16px;display:grid}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}.row{flex-wrap:wrap;align-items:center;gap:8px;display:flex}input{border:1px solid var(--bd);color:inherit;text-transform:uppercase;background:0 0;border-radius:6px;width:130px;padding:8px 10px}button{color:#fff;cursor:pointer;background:#2563eb;border:0;border-radius:6px;padding:8px 14px}button.alt{background:#475569}button:disabled{opacity:.5;cursor:default}.dot{background:var(--muted);border-radius:50%;width:10px;height:10px;display:inline-block}.dot.on{background:var(--ok)}.dot.err{background:var(--ko)}.grid{grid-template-columns:1fr 1fr;gap:16px;display:grid}@media (width<=640px){.grid{grid-template-columns:1fr}}ul{margin:6px 0 0;padding-left:18px}code{font-size:13px}#log{max-height:260px;font:12px/1.6 ui-monospace,monospace;overflow:auto}.j{color:var(--ok)}.l{color:var(--ko)}</style>
+
+<!-- Si tu utilises un bundler (Vite...), supprime cet importmap : "peerjs" sera résolu par le bundler -->
+
+  <script type="module" crossorigin src="../../assets/src/test/mesh-demo-0ap371IK.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="../../assets/host-Ck8fe9Ta.js">
+  <link rel="modulepreload" crossorigin href="../../assets/join-DBAvH_DT.js">
+  <link rel="modulepreload" crossorigin href="../../assets/mesh-BKQH3s4L.js">
+</head>
+<body>
+<main>
+  <h1 style="margin:0">T1.4 — Maillage des peers</h1>
+
+  <section class="card">
+    <div class="row">
+      <input id="sid" maxlength="8" placeholder="SESSION ID">
+      <button id="host">Créer (hôte)</button>
+      <button id="join" class="alt">Rejoindre</button>
+      <button id="leave" class="alt" disabled>Fermer ce nœud</button>
+      <span><span id="dot" class="dot"></span> <span id="status">hors ligne</span></span>
+    </div>
+    <p style="margin:8px 0 0;color:var(--muted)">Mon id : <code id="me">—</code></p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <strong>Voisins : <span id="count">0</span></strong>
+      <ul id="peers"></ul>
+      <div class="row" style="margin-top:12px">
+        <button id="ping" class="alt" disabled>Diffuser un BALLOT_BLOCK (test)</button>
+        <button id="bad" class="alt" disabled>Envoyer un message invalide (test)</button>
+      </div>
+    </section>
+    <section class="card">
+      <strong>Événements</strong>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+/* ==========================================================
+   P2P-VoteEngine · registre.css (page 3 : Registre des électeurs)
+   Complète admin.css (cartes, champs, boutons, modale, toasts, stepper)
+   et index.css (en-tête). Variables : variables.css.
+   ========================================================== */
+
+/* « Retour » est un lien <a> : même rendu que les boutons */
+a.btn {
+  text-decoration: none;
+}
+
+.btn {
+  box-sizing: border-box;
+}
+
+/* ---------- Stepper : étape terminée ---------- */
+.step.is-done {
+  color: var(--text);
+}
+
+.step.is-done .step-dot {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--bg);
+}
+
+.step.is-done .step-dot .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/* ---------- Rappel du scrutin ---------- */
+.ballot-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 12px 16px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m, 12px);
+  font-size: 14px;
+}
+
+.bs-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bs-title {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bs-type {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bs-meta {
+  color: var(--muted);
+}
+
+/* ---------- Alertes ---------- */
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alerts:empty {
+  display: none;
+}
+
+.alert {
+  --a: var(--primary);
+  --a-soft: var(--primary-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--a-soft);
+  border: 1px solid var(--a);
+  border-radius: var(--radius-m, 12px);
+  color: var(--text);
+}
+
+.alert--error {
+  --a: var(--danger);
+  --a-soft: var(--danger-soft);
+}
+
+.alert--warning {
+  --a: var(--warning);
+  --a-soft: var(--warning-soft);
+}
+
+.alert--info {
+  --a: var(--primary);
+  --a-soft: var(--primary-soft);
+}
+
+.alert>.icon {
+  margin-top: 2px;
+  color: var(--a);
+}
+
+.alert__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.alert__body strong {
+  font-weight: 600;
+}
+
+.alert__body p:empty,
+.alert__body ul:empty {
+  display: none;
+}
+
+.alert__body ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.alert__link {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.alert__close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.alert__close:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* ---------- Cartes ---------- */
+.reg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+/* ---------- Zone de dépôt ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-m, 12px);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--primary);
+}
+
+.dropzone.is-dragover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.dropzone.is-error {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.dz-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.dropzone.is-error .dz-icon {
+  background: var(--surface);
+  color: var(--danger);
+}
+
+.dz-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dropzone .btn {
+  margin-top: 6px;
+}
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.divider-or::before,
+.divider-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ---------- Liste : en-tête et compteur ---------- */
+.list-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.counter strong {
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+
+.counter-weight {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#clearBtn:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ---------- État vide ---------- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-m, 12px);
+}
+
+.empty strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* ---------- Tableau d'aperçu ---------- */
+.table-wrap {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m, 12px);
+}
+
+.reg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.reg-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 14px;
+  background: var(--surface-2, var(--hover));
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.reg-table td {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reg-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.reg-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.col-n {
+  width: 64px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.col-del {
+  width: 64px;
+  text-align: right;
+}
+
+.col-weight {
+  width: 140px;
+}
+
+.reg-table .col-weight .control {
+  width: 112px;
+  min-height: 40px;
+  padding: 0 10px;
+}
+
+.reg-table .col-weight input {
+  padding: 8px 0;
+  text-align: right;
+}
+
+.token {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+
+.reg-table .icon-btn {
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+}
+
+/* ---------- Registre chiffré ---------- */
+.vault {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.vault[data-state="saved"] {
+  color: var(--success);
+}
+
+.vault[data-state="error"] {
+  color: var(--danger);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .dropzone {
+    padding: 24px 16px;
+  }
+
+  .list-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .list-head .btn {
+    width: 100%;
+  }
+
+  .card-actions .btn {
+    width: 100%;
+  }
+
+  .reg-table th,
+  .reg-table td {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .col-n {
+    width: 44px;
+  }
+
+  .col-weight {
+    width: 112px;
+  }
+
+  .reg-table .col-weight .control {
+    width: 96px;
+  }
+}

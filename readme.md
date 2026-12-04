@@ -258,7 +258,7 @@ Le projet est développé selon un calendrier collectif.
 Une réunion hebdomadaire de 30 minutes est organisée sous la coordination de M1 afin de suivre l'avancement et de résoudre les problèmes d'intégration.
 
 ## 12. Sécurité et limites
-
+777/7777//7gggggghgvn
 Le projet utilise plusieurs mécanismes de sécurité :
 
 - Chiffrement RSA-OAEP.

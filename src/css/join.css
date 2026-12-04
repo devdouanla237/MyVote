@@ -1,0 +1,266 @@
+/* P2P-VoteEngine – page « Rejoindre une session » (CSS pur, sans framework)
+   Thèmes : clair par défaut, sombre via [data-theme="dark"] ou prefers-color-scheme.
+
+   Structure HTML attendue :
+   <header class="site-header"> ... </header>
+   <main class="join">
+     <form class="join-card" novalidate>
+       <h1>Rejoindre une session</h1>
+       <p class="join-intro">…</p>
+       <div class="field" data-field="sessionId"> <label>…</label>
+         <div class="input"><input id="sessionId" maxlength="8"><span class="counter">0/8</span></div>
+         <p class="hint">…</p> <p class="field-error" role="alert" hidden>…</p></div>
+       <div class="field" data-field="token"> … <button type="button" class="toggle">Afficher</button> …</div>
+       <div class="banner" role="alert" hidden><span class="icon">!</span><div><p>…</p><button class="retry">Réessayer</button></div></div>
+       <button class="btn-primary" type="submit" disabled><span class="spinner" hidden></span><span class="label">Rejoindre</span></button>
+       <a class="back" href="index.html">← Retour à l'accueil</a>
+     </form>
+   </main>
+   États : .field.has-error (champ), .join-card.is-loading (chargement). */
+
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --placeholder: #64748b;
+  --border: #cbd5e1;
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --primary-soft: #eef2ff;
+  --ring: #a5b4fc;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --success-text: #166534;
+  --error: #b91c1c;
+  --error-line: #dc2626;
+  --error-soft: #fef2f2;
+  --error-border: #fca5a5;
+  --disabled-bg: #e2e8f0;
+  --disabled-text: #64748b;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #151b2e;
+  --text: #f1f5f9;
+  --muted: #a9b4c8;
+  --placeholder: #8995ad;
+  --border: #3a4666;
+  --primary: #818cf8;
+  --on-primary: #0b1020;
+  --primary-soft: #232a52;
+  --ring: #4f46e5;
+  --success: #4ade80;
+  --success-soft: #12351f;
+  --success-text: #86efac;
+  --error: #fca5a5;
+  --error-line: #f87171;
+  --error-soft: #3a1618;
+  --error-border: #7f1d1d;
+  --disabled-bg: #232a40;
+  --disabled-text: #7c88a3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1020;
+    --surface: #151b2e;
+    --text: #f1f5f9;
+    --muted: #a9b4c8;
+    --placeholder: #8995ad;
+    --border: #3a4666;
+    --primary: #818cf8;
+    --on-primary: #0b1020;
+    --primary-soft: #232a52;
+    --ring: #4f46e5;
+    --success: #4ade80;
+    --success-soft: #12351f;
+    --success-text: #86efac;
+    --error: #fca5a5;
+    --error-line: #f87171;
+    --error-soft: #3a1618;
+    --error-border: #7f1d1d;
+    --disabled-bg: #232a40;
+    --disabled-text: #7c88a3;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- En-tête ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+.brand-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: var(--on-primary); }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.net-indicator {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px;
+  background: var(--success-soft); color: var(--success-text);
+  font-size: 13px; font-weight: 500;
+}
+.net-indicator::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+/* ---------- Mise en page ---------- */
+.join {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.join-card {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.join-card h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
+.join-intro { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+
+/* ---------- Champs ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label { font-size: 14px; font-weight: 500; }
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  transition: border-color .15s, box-shadow .15s;
+}
+.input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+.input input::placeholder { color: var(--placeholder); }
+
+/* Session ID : majuscules automatiques + espacement des caractères */
+#sessionId { text-transform: uppercase; font-size: 17px; font-weight: 500; letter-spacing: .08em; }
+#sessionId::placeholder { letter-spacing: normal; font-weight: 400; }
+
+.counter { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toggle {
+  border: 0; background: none; padding: 4px 0;
+  color: var(--primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+
+.input:focus-within {
+  border: 2px solid var(--primary);
+  padding: 0 13px;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.hint { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+/* Erreur sur un champ */
+.field-error {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--error);
+}
+.field-error::before, .banner .icon {
+  content: "!";
+  flex: none;
+  display: grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--error-line); color: #fff; font-size: 11px; font-weight: 700;
+}
+.field.has-error .input { border: 2px solid var(--error-line); padding: 0 13px; }
+.field.has-error .input:focus-within { box-shadow: 0 0 0 3px var(--error-border); }
+.field.has-error .counter { color: var(--error); }
+.field.has-error .hint { display: none; }
+
+/* ---------- Bannière d'erreur (session introuvable, délai, réseau) ---------- */
+.banner {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  background: var(--error-soft);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-control);
+  color: var(--error);
+  font-size: 14px; font-weight: 500; line-height: 1.4;
+}
+.banner[hidden] { display: none; }
+.banner .icon { width: 18px; height: 18px; font-size: 12px; }
+.banner p { margin: 0; }
+.banner .retry { margin-top: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* ---------- Bouton Rejoindre ---------- */
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 48px; padding: 14px 20px;
+  border: 0; border-radius: var(--radius-control);
+  background: var(--primary); color: var(--on-primary);
+  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  transition: filter .15s;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-primary:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+/* Désactivé : champs non valides */
+.btn-primary:disabled { background: var(--disabled-bg); color: var(--disabled-text); cursor: not-allowed; }
+
+/* Chargement : désactivé + spinner */
+.join-card.is-loading .btn-primary { background: var(--primary); color: var(--on-primary); opacity: .85; cursor: progress; }
+.join-card.is-loading .input { background: var(--bg); }
+.join-card.is-loading .input input,
+.join-card.is-loading .toggle { color: var(--disabled-text); pointer-events: none; }
+
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2.5px solid currentColor; border-right-color: transparent;
+  animation: spin .8s linear infinite;
+}
+.spinner[hidden] { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+.back { align-self: center; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+.back:hover { color: var(--text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  .site-header { padding: 14px 16px; }
+  .brand { font-size: 17px; }
+  .join { place-items: start center; padding: 24px 16px 32px; }
+  .join-card { padding: 20px; }
+  .join-card h1 { font-size: 24px; }
+}
