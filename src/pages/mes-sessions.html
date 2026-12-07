@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mes sessions · P2P-VoteEngine</title>
+    <link rel="stylesheet" href="./../css/variables.css">
+    <link rel="stylesheet" href="./../css/mes-sessions.css">
+</head>
+<body>
+    <main class="sessions">
+        <header class="sessions__header">
+            <div>
+                <h1>Mes sessions</h1>
+                <p class="muted">Organisateur : <span id="organizerId"></span></p>
+            </div>
+            <a class="btn btn--primary" href="./admin.html" id="newElection">Nouvea1u scrutin</a>
+        </header>
+
+        <p class="empty" id="emptyState" hidden>Aucun scrutin pour le moment.</p>
+        <ul class="sessions__list" id="sessionList"></ul>
+    </main>
+
+    <script type="module" src="../js/mes-sessions.js"></script>
+</body>
+</html>

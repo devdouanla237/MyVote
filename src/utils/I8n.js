@@ -2,13 +2,13 @@ export const I18N = {
   fr: {
     index_valide:{
     badge: "Sans serveur central · Chiffrement RSA-OAEP",
-    title: "Votez en toute confiance, directement entre navigateurs.",
+    title: "Votez en toute confiance, ",
     text: "Plateforme de vote électronique en temps réel : bulletins chiffrés, un jeton = un seul vote, résultats vérifiables par tous. Aucune base de données centrale.",
     orgTag: "1 · Gestion du scrutin", 
     orgTitle: "Je suis organisateur",
     orgText: "Créez un scrutin, chargez les jetons autorisés, générez les clés RSA et pilotez le vote en direct.",
     orgList: ["Créer le scrutin et ses choix", "Charger le registre des jetons", "Générer les clés et lancer la session"],
-    orgBtn: "Créer un scrutin",
+    orgBtn: "Gérer élection",
     voterTag: "2 · Espace électeur", 
     voterTitle: "Je suis électeur",
     voterText: "Rejoignez une session avec son Session ID et votre jeton, votez en toute confidentialité et conservez votre reçu.",
@@ -191,12 +191,12 @@ export const I18N = {
    
      index_valide: {
     badge: "No central server · RSA-OAEP encryption",
-    title: "Vote with confidence, directly between browsers.",
+    title: "Vote with confidence, .",
     text: "Real-time electronic voting platform: encrypted ballots, one token = one vote, results verifiable by everyone. No central database.",
     orgTag: "1 · Election management", orgTitle: "I'm an organizer",
     orgText: "Create an election, load the authorized tokens, generate RSA keys and run the vote live.",
     orgList: ["Create the election and its choices", "Load the token register", "Generate keys and start the session"],
-    orgBtn: "Create an election",
+    orgBtn: "manage election",
     voterTag: "2 · Voter area", voterTitle: "I'm a voter",
     voterText: "Join a session with its Session ID and your token, vote confidentially and keep your receipt.",
     voterList: ["Enter the Session ID and your token", "Vote: ballot encrypted in your browser", "Get a verification fingerprint"],

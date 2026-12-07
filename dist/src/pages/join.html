@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejoindre une session – P2P-VoteEngine</title>
+  <link rel="stylesheet" href="../src/css/admin.css">
+  <link rel="stylesheet" href="../src/css/join.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 8l5 5L16 2" />
+        </svg>
+      </span>
+      P2P-VoteEngine
+    </a>
+    <div class="header-actions">
+      <span class="net-indicator" id="net">Connecté · 0 pair</span>
+      <button type="button" class="toggle" id="theme" aria-label="Basculer le thème clair/sombre">Thème</button>
+    </div>
+  </header>
+
+  <main class="join">
+    <!-- Stepper desktop -->
+    <ol class="stepper" data-i18n-aria="step.aria" aria-label="Progression">
+      <li class="step is-current" aria-current="step">
+
+        <span class="step-dot">1</span>
+        <span data-i18n="step.1">Connexion</span>
+      </li>
+      <li class="step-line" aria-hidden="true"></li>
+      <li class="step">
+        <span class="step-dot">2</span>
+
+        <span data-i18n="step.2">Maillage avec les pairs</span>
+      </li>
+      <li class="step-line" aria-hidden="true"></li>
+      <li class="step">
+        <span class="step-dot">3</span>
+
+        <span data-i18n="step.3">Synchronisation du registre</span>
+      </li>
+    </ol>
+    <!-- Stepper mobile -->
+    <div class="stepper-compact">
+      <p data-i18n="step.compact">Étape 1 sur 3 · Connexion</p>
+      <div class="bars"><span class="is-on"></span><span></span><span></span></div>
+    </div>
+    <form class="join-card" id="joinForm" novalidate>
+      <div>
+        <h1>Rejoindre une session</h1>
+        <p class="join-intro">Saisissez le Session ID communiqué par l'organisateur et votre jeton d'accès.</p>
+      </div>
+
+      <div class="field" id="fSession">
+        <label for="sessionId">Session ID</label>
+        <div class="input">
+          <input id="sessionId" name="sessionId" type="text" maxlength="8" placeholder="EX. K7M2Q9XA" autocomplete="off"
+            autocapitalize="characters" spellcheck="false" aria-describedby="sessionHint sessionErr">
+          <span class="counter" id="counter" hidden>0/8</span>
+        </div>
+        <p class="hint" id="sessionHint">8 caractères exactement, majuscules automatiques</p>
+        <p class="field-error" id="sessionErr" role="alert" hidden></p>
+      </div>
+
+      <div class="field" id="fToken">
+        <label for="token">Jeton d'accès</label>
+        <div class="input">
+          <input id="token" name="token" type="password" placeholder="Collez votre jeton" autocomplete="off"
+            spellcheck="false" aria-describedby="tokenHint tokenErr">
+          <button type="button" class="toggle" id="showToken" aria-pressed="false">Afficher</button>
+        </div>
+        <p class="hint" id="tokenHint">Fourni par l'organisateur, à usage unique</p>
+        <p class="field-error" id="tokenErr" role="alert" hidden></p>
+      </div>
+
+      <div class="banner" id="banner" role="alert" hidden>
+        <span class="icon" aria-hidden="true"></span>
+        <div>
+          <p id="bannerMsg"></p>
+          <button type="button" class="retry" id="retry" hidden>Réessayer</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="submit" type="submit" disabled>
+        <span class="spinner" id="spinner" hidden></span>
+        <span id="label">Rejoindre</span>
+      </button>
+
+      <a class="back" href="index.html">← Retour à l'accueil</a>
+    </form>
+  </main>
+
+</body>
+
+</html>
