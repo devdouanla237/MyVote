@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tableau de bord en direct · P2P-VoteEngine</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html"><span class="brand-mark">✓</span><span>P2P-VoteEngine</span></a>
+    <div class="top-actions">
+      <span class="network-pill" id="network-status" data-state="offline"><i></i><span id="network-label">Réseau non démarré</span></span>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer de thème">☾</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">ESPACE ORGANISATEUR</p>
+        <h1>Tableau de bord en direct</h1>
+        <p class="subtitle">Suivez la participation et l’état de votre session de vote.</p>
+      </div>
+      <span class="live-badge"><span></span> Suivi en direct</span>
+    </div>
+
+    <section class="election-panel">
+      <div>
+        <p class="muted-label">SCRUTIN EN COURS</p>
+        <h2 id="election-title">Scrutin P2P-VoteEngine</h2>
+        <p class="session-line">Identifiant de session <strong id="session-id">Non défini</strong>
+          <button id="copy-session" class="text-button" type="button">Copier</button></p>
+      </div>
+      <div class="session-actions">
+        <button id="start-session" class="button primary" type="button">Démarrer la session</button>
+        <button id="close-session" class="button danger" type="button" disabled>Clore le scrutin</button>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite">
+      Renseignez un identifiant de session dans l’URL ou démarrez une session pour activer le suivi réseau.
+    </div>
+
+    <section class="metrics" aria-label="Indicateurs du scrutin">
+      <article class="metric-card">
+        <div class="metric-icon purple">♧</div>
+        <p class="metric-label">Pairs connectés</p>
+        <strong class="metric-value" id="peer-count">0</strong>
+        <span class="metric-foot">Participants reliés au réseau P2P</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon blue">▣</div>
+        <p class="metric-label">Votes reçus</p>
+        <strong class="metric-value" id="vote-count">0 <small id="vote-total">/ —</small></strong>
+        <span class="metric-foot">Blocs de vote reçus via le réseau</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon green">％</div>
+        <p class="metric-label">Taux de participation</p>
+        <strong class="metric-value" id="participation">—</strong>
+        <div class="progress"><span id="participation-bar"></span></div>
+        <span class="metric-foot" id="participation-detail">Effectif électoral non renseigné</span>
+      </article>
+      <article class="metric-card">
+        <div class="metric-icon orange">◷</div>
+        <p class="metric-label">Temps restant</p>
+        <strong class="metric-value countdown" id="countdown">—</strong>
+        <span class="metric-foot" id="end-date-label">Date de clôture non renseignée</span>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">CONNEXIONS</p><h2>Participants connectés</h2></div><span class="counter" id="peer-counter">0</span></div>
+        <ul id="peer-list" class="peer-list"><li class="empty-state">Aucun participant connecté pour le moment.</li></ul>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">ÉTAT DU SCRUTIN</p><h2>Suivi de la session</h2></div></div>
+        <div class="status-row"><span class="status-dot" id="session-dot"></span><div><strong id="session-state">En attente</strong><small id="session-description">La session n’a pas encore été démarrée.</small></div></div>
+        <div class="status-row"><span class="status-dot muted"></span><div><strong>Synchronisation des votes</strong><small id="ledger-state">En attente de l’intégration du registre distribué.</small></div></div>
+        <p class="footnote">Les votes affichés correspondent aux messages BALLOT_BLOCK reçus. Leur validation définitive doit être assurée par le module Ledger.</p>
+      </article>
+    </section>
+    <footer>MyVote · P2P-VoteEngine <span>Les indicateurs se mettent à jour sans rechargement de la page.</span></footer>
+  </main>
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>
