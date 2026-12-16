@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark"><title>Résultats et audit · P2P-VoteEngine</title>
+  <link rel="stylesheet" href="./src/css/results/results.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('p2pve.theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<header class="results-header"><a class="brand" href="./index.html"><span class="brand-mark">✓</span>P2P-VoteEngine</a><div class="header-actions"><span class="demo-badge">MODE DÉMONSTRATION</span><button class="btn btn-ghost" id="themeToggle" type="button">Changer de thème</button></div></header>
+<main class="results-shell">
+  <section class="page-intro"><p class="eyebrow">MODULE M6 · DÉPOUILLEMENT</p><h1>Résultats du scrutin</h1><p>Déchiffrement, calcul des résultats, vérification de la chaîne et procès-verbal.</p></section>
+  <section class="card election-card"><div><span class="muted">Scrutin sélectionné</span><h2 id="electionTitle">Aucun scrutin chargé</h2><p>Session : <strong id="sessionId">—</strong></p></div><div class="election-stats"><div><strong id="blockCount">—</strong><span>Blocs</span></div><div><strong id="registeredCount">—</strong><span>Inscrits</span></div></div></section>
+  <section class="card action-card"><div><h2>Préparer le dépouillement</h2><p>Le jeu fictif contient 60 blocs, dont deux bulletins volontairement corrompus pour tester la tolérance aux erreurs.</p></div><div class="action-buttons"><button class="btn btn-secondary" id="loadDemo">Charger fake-ledger.json</button><button class="btn btn-primary" id="runTally" disabled>Lancer le dépouillement</button></div><p id="status" class="status" role="status" aria-live="polite"></p></section>
+  <section id="resultsPanel" hidden>
+    <div class="section-heading"><div><p class="eyebrow">SYNTHÈSE</p><h2>Résultats du vote</h2></div><div class="export-actions"><button class="btn btn-secondary" id="exportJson">Exporter JSON</button><button class="btn btn-secondary" id="exportHtml">Exporter HTML / PDF</button><button class="btn btn-ghost" id="printPv">Imprimer</button></div></div>
+    <div class="metric-grid"><article class="metric-card"><span>Votes exprimés</span><strong id="expressed">0</strong></article><article class="metric-card"><span>Abstentions</span><strong id="abstentions">0</strong></article><article class="metric-card"><span>Participation</span><strong id="turnout">N/D</strong></article><article class="metric-card"><span>Bulletins déchiffrés</span><strong id="validCount">0</strong></article><article class="metric-card metric-warning"><span>Échecs</span><strong id="failedCount">0</strong></article></div>
+    <div class="chart-grid"><article class="card"><h3>Répartition des voix</h3><div id="pieChart" class="chart-area"></div></article><article class="card"><h3>Comparaison des choix</h3><div id="barChart" class="chart-area"></div></article></div>
+    <article class="card table-card"><h3>Tableau détaillé</h3><div class="table-wrap"><table><thead><tr><th>Choix</th><th>Voix / points</th><th>Pourcentage</th></tr></thead><tbody id="resultsRows"></tbody></table></div></article>
+    <div class="detail-grid"><article class="card"><h3>Bulletins non déchiffrés</h3><ul id="failures" class="failure-list"></ul></article><article class="card"><h3>Cohérence du résultat</h3><p class="muted">Empreinte locale à comparer aux empreintes reçues des autres nœuds.</p><code id="resultHash" class="hash-block">—</code><p id="consensusStatus" class="status">Aucun nœud distant vérifié dans cette démonstration.</p><p class="notice">La comparaison inter-nœuds réelle nécessite le routeur M1 et la réception de RESULT_HASH.</p></article></div>
+  </section>
+  <section class="card audit-card"><div class="section-heading"><div><p class="eyebrow">INTÉGRITÉ</p><h2>Audit du registre</h2><p class="muted">Contrôle du format, des doublons et du chaînage cryptographique.</p></div><button class="btn btn-secondary" id="verifyChain">Vérifier la chaîne</button></div><div id="auditPanel" hidden><p id="auditStatus" class="status"></p><div class="table-wrap"><table><thead><tr><th>Index</th><th>Empreinte du bloc</th><th>Horodatage</th></tr></thead><tbody id="auditRows"></tbody></table></div></div></section>
+  <footer class="page-footer">P2P-VoteEngine · Module M6 · Les données présentées sont fictives et destinées aux tests.</footer>
+</main>
+<script type="module" src="./src/js/results/results-page.js"></script>
+<script>document.getElementById('themeToggle').addEventListener('click',()=>{const r=document.documentElement;const t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('p2pve.theme',t)}catch(e){}})</script>
+</body></html>
