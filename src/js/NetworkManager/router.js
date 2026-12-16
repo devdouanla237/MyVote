@@ -45,7 +45,9 @@ export const MESSAGE_TYPES = Object.freeze({
     KEY_REVEAL: "KEY_REVEAL",
     REJECT: "REJECT",
     PING: "PING",
-    RESULT_HASH: "RESULT_HASH"
+    RESULT_HASH: "RESULT_HASH",
+    ELECTION_REQUEST: "ELECTION_REQUEST",
+    ELECTION_INFO: "ELECTION_INFO"
 });
 
 const TYPE_LIST = Object.values(MESSAGE_TYPES);
@@ -61,12 +63,14 @@ const REJECT_REASONS = [
     "BAD_PREV_HASH",
     "BAD_INDEX",
     "DUPLICATE_TOKEN",
-    "ELECTION_CLOSED"
+    "ELECTION_CLOSED",
+    "UNKNOWN_TOKEN"
 ];
 
 // Taille maximale d'un lot LEDGER_SYNC
 const MAX_LEDGER_BATCH = 20;
-
+// Taille maximale d'un lot ELECTION_INFO (identique à ELECTION_BATCH_SIZE)
+const MAX_ELECTION_BATCH = 200;
 // Nombre d'identifiants de messages mémorisés (les plus anciens sont oubliés)
 const DEFAULT_MAX_SEEN = 5000;
 
@@ -156,7 +160,18 @@ const PAYLOAD_CHECKS = {
     RESULT_HASH: p =>
         !matches(HASH_PATTERN, p.resultHash) ? "payload.resultHash invalide" :
         !isCount(p.ledgerLength) ? "payload.ledgerLength invalide" :
+        null,
+
+    ELECTION_REQUEST: () => null,
+
+    ELECTION_INFO: p =>
+        !isCount(p.fromIndex) ? "payload.fromIndex invalide" :
+        !Array.isArray(p.voters) || p.voters.length > MAX_ELECTION_BATCH || !p.voters.every(isObject)
+            ? `payload.voters doit être un tableau de ${MAX_ELECTION_BATCH} objets au plus` :
+        typeof p.isLast !== "boolean" ? "payload.isLast doit être un booléen" :
+        p.fromIndex === 0 && !isObject(p.info) ? "payload.info requis dans le premier lot" :
         null
+
 };
 
 

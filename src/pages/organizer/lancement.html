@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="page.title">Lancement de la session · P2P-VoteEngine</title>
+    <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="../../css/lancement.css">
+</head>
+
+<body>
+
+    <!-- ============ EN-TÊTE ============ -->
+    <header class="header">
+        <a class="logo" href="../../../index.html" aria-label="P2P-VoteEngine, accueil" data-i18n-aria="header.logoAria">
+            <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </span>
+            <span class="logo__name">P2P-VoteEngine</span>
+        </a>
+
+        <div class="header__actions">
+            <div class="net" id="net" data-state="offline" role="status" aria-live="polite">
+                <span class="net__dot" aria-hidden="true"></span>
+                <span class="net__label" id="netLabel">Session non démarrée</span>
+            </div>
+
+            <div class="lang lang-mobile" role="group" aria-label="Langue" data-i18n-aria="header.languageAria">
+                <button class="lang__btn is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
+                <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+
+            <div class="theme" role="group" aria-label="Thème" data-i18n-aria="header.themeAria">
+                <button class="theme__btn" type="button" data-theme-set="light" aria-label="Thème clair"
+                    aria-pressed="false">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41" />
+                    </svg>
+                </button>
+                <button class="theme__btn is-active" type="button" data-theme-set="dark" aria-label="Thème sombre"
+                    aria-pressed="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+                    </svg>
+                </button>
+            </div>
+
+            <button class="theme-single" id="themeSingle" type="button" aria-label="Changer de thème">
+                <svg class="icon-sun" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="page" id="main">
+        <div class="column">
+
+            <div class="page-head">
+                <h1 data-i18n="title">Lancement de la session</h1>
+                <p class="lead" data-i18n="lead">Générez les clés, préparez le scrutin et ouvrez la session aux électeurs.</p>
+            </div>
+
+            <!-- Stepper desktop : étapes 1 et 2 terminées -->
+            <ol class="stepper" aria-label="Progression" data-i18n-aria="step.aria">
+                <li class="step is-done">
+                    <span class="step-dot">✓</span><span data-i18n="step.1">Scrutin</span>
+                </li>
+                <li class="step-line is-done" aria-hidden="true"></li>
+                <li class="step is-done">
+                    <span class="step-dot">✓</span><span data-i18n="step.2">Registre</span>
+                </li>
+                <li class="step-line is-done" aria-hidden="true"></li>
+                <li class="step is-current" aria-current="step">
+                    <span class="step-dot">3</span><span data-i18n="step.3">Lancement</span>
+                </li>
+            </ol>
+
+            <!-- Stepper mobile -->
+            <div class="stepper-compact">
+                <p data-i18n="step.compact">Étape 3 sur 3 · Lancement</p>
+                <div class="bars" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></div>
+            </div>
+
+            <!-- Prérequis manquants -->
+            <div class="alert alert--warning" id="missing" role="alert" hidden>
+                <div class="alert__body">
+                    <strong id="missingTitle"></strong>
+                    <p><span id="missingText"></span> <a class="alert__link" id="missingLink" href="#"></a></p>
+                </div>
+            </div>
+
+            <!-- Récapitulatif -->
+            <section class="card" aria-labelledby="recapTitle" id="recapCard">
+                <h2 class="card-title" id="recapTitle" data-i18n="recap.title">Récapitulatif</h2>
+                <dl class="recap">
+                    <div><dt data-i18n="recap.ballot">Scrutin</dt><dd id="rcTitle">—</dd></div>
+                    <div><dt data-i18n="recap.type">Type</dt><dd id="rcType">—</dd></div>
+                    <div><dt data-i18n="recap.end">Fin du vote</dt><dd id="rcEnd">—</dd></div>
+                    <div><dt data-i18n="recap.choices">Choix</dt><dd id="rcChoices">—</dd></div>
+                    <div><dt data-i18n="recap.voters">Électeurs autorisés</dt><dd id="rcVoters">—</dd></div>
+                </dl>
+            </section>
+
+            <!-- Préparation et ouverture -->
+            <section class="card" aria-labelledby="launchTitle" id="launchCard">
+                <h2 class="card-title" id="launchTitle" data-i18n="launch.title">Préparation</h2>
+
+                <ol class="tasks" id="tasks">
+                    <li class="task" data-task="keys" data-status="pending">
+                        <span class="task__icon" aria-hidden="true"></span>
+                        <div><strong data-i18n="task.keys">Générer les clés RSA</strong><p class="task__detail"></p></div>
+                    </li>
+                    <li class="task" data-task="election" data-status="pending">
+                        <span class="task__icon" aria-hidden="true"></span>
+                        <div><strong data-i18n="task.election">Préparer le scrutin</strong><p class="task__detail"></p></div>
+                    </li>
+                    <li class="task" data-task="network" data-status="pending">
+                        <span class="task__icon" aria-hidden="true"></span>
+                        <div><strong data-i18n="task.network">Ouvrir la session</strong><p class="task__detail"></p></div>
+                    </li>
+                </ol>
+
+                <p class="alert alert--error" id="errorBox" role="alert" hidden></p>
+
+                <div class="actions">
+                    <p class="hint" id="statusHint" data-i18n="status.ready">Prêt à démarrer. La clé privée reste sur cet appareil.</p>
+                    <div class="actions-buttons">
+                        <a class="btn btn--secondary" id="backBtn" href="registre.html" data-i18n="actions.back">Retour</a>
+                        <button type="button" class="btn btn--primary" id="launchBtn" disabled>
+                            <span class="spinner" id="spinner" hidden></span>
+                            <span id="launchLabel" data-i18n="actions.launch">Démarrer la session</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session ouverte -->
+            <section class="card card--live" aria-labelledby="liveTitle" id="liveCard" hidden>
+                <h2 class="card-title" id="liveTitle" data-i18n="live.title">Session ouverte</h2>
+                <p class="hint" data-i18n="live.intro">Communiquez le Session ID aux électeurs, avec leur jeton personnel. Gardez cette page ouverte : elle héberge la session.</p>
+
+                <div class="session-id">
+                    <code id="sessionId">--------</code>
+                    <button type="button" class="btn btn--secondary" id="copyId" data-i18n="live.copy">Copier</button>
+                </div>
+
+                <dl class="recap">
+                    <div><dt data-i18n="live.peers">Électeurs connectés</dt><dd id="peerCount">0</dd></div>
+                    <div><dt data-i18n="live.fingerprint">Empreinte du scrutin</dt><dd><code id="fingerprint">—</code></dd></div>
+                </dl>
+                <p class="hint" data-i18n="live.fingerprintHint">Les électeurs peuvent comparer cette empreinte pour vérifier qu'ils ont le bon scrutin.</p>
+
+                <div class="actions-buttons actions-buttons--left">
+                    <button type="button" class="btn btn--secondary" id="backupKey" data-i18n="live.backup">Sauvegarder la clé privée</button>
+                    <a class="btn btn--secondary" href="mes-sessions.html" data-i18n="live.sessions">Mes sessions</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <!-- theme_lang.js : thème, langue, textes statiques (clés « lancement.* ») -->
+    <script type="module" src="../../js/shared/theme_lang.js"></script>
+    <script type="module" src="../../js/organizer/LaunchPage.js"></script>
+</body>
+
+</html>

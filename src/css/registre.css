@@ -1,444 +1,719 @@
-/* ==========================================================
-   P2P-VoteEngine · registre.css (page 3 : Registre des électeurs)
-   Complète admin.css (cartes, champs, boutons, modale, toasts, stepper)
-   et index.css (en-tête). Variables : variables.css.
-   ========================================================== */
+@import url("./base.css");
+@import url("./variables.css");
 
-/* « Retour » est un lien <a> : même rendu que les boutons */
-a.btn {
-  text-decoration: none;
+/* =========================================
+   PAGE ET COLONNE PRINCIPALE
+========================================= */
+
+.page {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
 }
 
-.btn {
-  box-sizing: border-box;
+.column {
+    width: 100%;
+    max-width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
 }
 
-/* ---------- Stepper : étape terminée ---------- */
-.step.is-done {
-  color: var(--text);
+/* =========================================
+   ICÔNES ET UTILITAIRES
+========================================= */
+
+.icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
 }
 
-.step.is-done .step-dot {
-  background: var(--success);
-  border-color: var(--success);
-  color: var(--bg);
+.icon--sm {
+    width: 16px;
+    height: 16px;
 }
 
-.step.is-done .step-dot .icon {
-  width: 14px;
-  height: 14px;
-  stroke-width: 3;
+.icon--lg {
+    width: 32px;
+    height: 32px;
 }
 
-/* ---------- Rappel du scrutin ---------- */
+/* Masque visuellement mais garde accessible. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Cache le sprite SVG. */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Lien d'évitement. */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: var(--radius-s);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    transition: top .2s;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* Animation de rotation pour le spinner. */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* =========================================
+   RAPPEL DU SCRUTIN
+========================================= */
+
 .ballot-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  padding: 12px 16px;
-  background: var(--primary-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m, 12px);
-  font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 14px;
 }
 
 .bs-label {
-  color: var(--muted);
-  font-weight: 500;
+    font-weight: 600;
+    color: var(--muted);
 }
 
 .bs-title {
-  font-weight: 600;
-  min-width: 0;
-  overflow-wrap: anywhere;
+    font-weight: 700;
 }
 
-.bs-type {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: 12px;
-  font-weight: 600;
+.bs-type,
+.bs-meta {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .bs-meta {
-  color: var(--muted);
+    background: var(--surface-2);
+    color: var(--muted);
 }
 
-/* ---------- Alertes ---------- */
-.alerts {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.alerts:empty {
-  display: none;
-}
+/* =========================================
+   ALERTES
+========================================= */
 
 .alert {
-  --a: var(--primary);
-  --a-soft: var(--primary-soft);
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  background: var(--a-soft);
-  border: 1px solid var(--a);
-  border-radius: var(--radius-m, 12px);
-  color: var(--text);
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-m);
+    border: 1px solid var(--border);
+    background: var(--surface);
 }
 
-.alert--error {
-  --a: var(--danger);
-  --a-soft: var(--danger-soft);
-}
-
-.alert--warning {
-  --a: var(--warning);
-  --a-soft: var(--warning-soft);
-}
-
-.alert--info {
-  --a: var(--primary);
-  --a-soft: var(--primary-soft);
-}
-
-.alert>.icon {
-  margin-top: 2px;
-  color: var(--a);
+.alert .icon {
+    margin-top: 2px;
+    flex-shrink: 0;
 }
 
 .alert__body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
 }
 
 .alert__body strong {
-  font-weight: 600;
-}
-
-.alert__body p:empty,
-.alert__body ul:empty {
-  display: none;
-}
-
-.alert__body ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 13px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 600;
 }
 
 .alert__link {
-  color: var(--primary);
-  font-weight: 600;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
-.alert__close {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  background: transparent;
-  border: 0;
-  border-radius: 6px;
-  color: var(--muted);
+.alert--warning {
+    background: var(--warning-soft);
+    border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+    color: var(--warning);
 }
 
-.alert__close:hover {
-  background: var(--hover);
-  color: var(--text);
+.alert--info {
+    background: var(--primary-soft);
+    border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+    color: var(--primary);
 }
 
-/* ---------- Cartes ---------- */
-.reg-card {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alerts:empty {
+    display: none;
+}
+
+/* =========================================
+   CARTES
+========================================= */
+
+.card {
+    padding: 24px;
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .card-title {
-  font-size: 18px;
-  font-weight: 700;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.01em;
 }
 
-.card-actions {
-  display: flex;
-  justify-content: flex-end;
-}
+/* =========================================
+   ZONE DE DÉPÔT
+========================================= */
 
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 14px;
-}
-
-/* ---------- Zone de dépôt ---------- */
 .dropzone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 32px 20px;
-  text-align: center;
-  background: var(--surface);
-  border: 2px dashed var(--border);
-  border-radius: var(--radius-m, 12px);
-  transition: border-color .15s ease, background-color .15s ease;
-}
-
-.dropzone:hover {
-  border-color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 20px;
+    border-radius: var(--radius-m);
+    border: 2px dashed var(--border);
+    background: var(--surface-2);
+    text-align: center;
+    transition: border-color .2s, background .2s;
 }
 
 .dropzone.is-dragover {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.dropzone.is-error {
-  border-color: var(--danger);
-  background: var(--danger-soft);
+    border-color: var(--primary);
+    background: var(--primary-soft);
 }
 
 .dz-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.dropzone.is-error .dz-icon {
-  background: var(--surface);
-  color: var(--danger);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
 }
 
 .dz-title {
-  font-size: 16px;
-  font-weight: 600;
+    font-weight: 600;
 }
 
-.dropzone .btn {
-  margin-top: 6px;
+/* =========================================
+   HINTS
+========================================= */
+
+.hint {
+    font-size: 13px;
+    color: var(--muted);
 }
+
+/* =========================================
+   DIVIDER "OU"
+========================================= */
 
 .divider-or {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
 }
 
 .divider-or::before,
 .divider-or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--border);
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
 }
 
-/* ---------- Liste : en-tête et compteur ---------- */
+/* =========================================
+   CHAMPS DE FORMULAIRE
+========================================= */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.control:focus-within {
+    border-color: var(--primary);
+    box-shadow: var(--ring);
+}
+
+.control--area {
+    padding: 10px 14px;
+    align-items: stretch;
+}
+
+.control textarea,
+.control input {
+    flex: 1;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+    min-height: 44px;
+}
+
+.control textarea {
+    min-height: 88px;
+}
+
+.mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: .02em;
+}
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    min-height: 44px;
+    border-radius: var(--radius-btn);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.btn--secondary {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background: var(--hover);
+}
+
+.btn--danger {
+    background: var(--error);
+    color: var(--on-primary);
+}
+
+.btn--danger:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================================
+   EN-TÊTE DE LISTE
+========================================= */
+
 .list-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 16px;
-  flex-wrap: wrap;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .counter {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  margin-top: 6px;
-  color: var(--muted);
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
 }
 
 .counter strong {
-  font-size: 30px;
-  line-height: 1;
-  letter-spacing: -.02em;
-  color: var(--text);
+    color: var(--text);
+    font-weight: 700;
 }
 
 .counter-weight {
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 13px;
-  font-weight: 600;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
 }
 
-#clearBtn:hover:not(:disabled) {
-  color: var(--danger);
-  border-color: var(--danger);
-}
+/* =========================================
+   ÉTAT VIDE
+========================================= */
 
-/* ---------- État vide ---------- */
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 36px 16px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-m, 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 40px 20px;
+    border-radius: var(--radius-m);
+    background: var(--surface-2);
+    text-align: center;
+    color: var(--muted);
 }
 
 .empty strong {
-  color: var(--text);
-  font-size: 15px;
+    color: var(--text);
+    font-weight: 600;
 }
 
-/* ---------- Tableau d'aperçu ---------- */
+.empty .dz-icon {
+    background: var(--surface);
+    color: var(--muted);
+}
+
+/* =========================================
+   TABLEAU
+========================================= */
+
 .table-wrap {
-  max-height: 360px;
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-m, 12px);
+    border-radius: var(--radius-m);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    overflow-x: auto;
 }
 
 .reg-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
 }
 
-.reg-table th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 10px 14px;
-  background: var(--surface-2, var(--hover));
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-align: left;
-  text-transform: uppercase;
-}
-
+.reg-table th,
 .reg-table td {
-  padding: 6px 14px;
-  border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.reg-table thead th {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
 }
 
 .reg-table tbody tr:last-child td {
-  border-bottom: 0;
+    border-bottom: 0;
 }
 
 .reg-table tbody tr:hover {
-  background: var(--hover);
+    background: var(--hover);
 }
 
-.col-n {
-  width: 64px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.reg-table .col-n {
+    width: 56px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
 }
 
-.col-del {
-  width: 64px;
-  text-align: right;
+.reg-table .col-weight {
+    width: 90px;
 }
 
-.col-weight {
-  width: 140px;
+.reg-table .col-del {
+    width: 56px;
+    text-align: right;
 }
 
-.reg-table .col-weight .control {
-  width: 112px;
-  min-height: 40px;
-  padding: 0 10px;
+.reg-table td.mono {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: .02em;
+    color: var(--text);
 }
 
-.reg-table .col-weight input {
-  padding: 8px 0;
-  text-align: right;
+.btn-del {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--muted);
+    transition: color .15s, border-color .15s, background .15s;
 }
 
-.token {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 14px;
-  letter-spacing: .04em;
+.btn-del:hover {
+    color: var(--error);
+    border-color: var(--error);
+    background: var(--error-soft);
 }
 
-.reg-table .icon-btn {
-  width: 36px;
-  height: 36px;
-  margin-left: auto;
-}
+/* =========================================
+   COFFRE (VAULT)
+========================================= */
 
-/* ---------- Registre chiffré ---------- */
 .vault {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.vault[data-state="saved"] {
-  color: var(--success);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-s);
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .vault[data-state="error"] {
-  color: var(--danger);
+    background: var(--error-soft);
+    color: var(--error);
 }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 640px) {
-  .dropzone {
-    padding: 24px 16px;
-  }
+/* =========================================
+   ACTIONS FINALES
+========================================= */
 
-  .list-head {
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.actions .hint {
+    flex: 1;
+    min-width: 200px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.actions-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* =========================================
+   DIALOGUE
+========================================= */
+
+.dialog {
+    padding: 24px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    max-width: 420px;
+    width: calc(100% - 32px);
+    box-shadow: var(--shadow-card);
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(2px);
+}
+
+.dialog h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.dialog p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================================
+   TOASTS
+========================================= */
+
+.toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
-  }
+    gap: 10px;
+    max-width: 360px;
+}
 
-  .list-head .btn {
-    width: 100%;
-  }
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    font-size: 14px;
+    animation: toast-in .2s ease-out;
+}
 
-  .card-actions .btn {
-    width: 100%;
-  }
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-  .reg-table th,
-  .reg-table td {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
+.toast--success {
+    border-color: color-mix(in srgb, var(--success) 30%, transparent);
+    color: var(--success);
+}
 
-  .col-n {
-    width: 44px;
-  }
+.toast--error {
+    border-color: color-mix(in srgb, var(--error) 30%, transparent);
+    color: var(--error);
+}
 
-  .col-weight {
-    width: 112px;
-  }
+/* =========================================
+   RESPONSIVE SPÉCIFIQUE AU REGISTRE
+========================================= */
 
-  .reg-table .col-weight .control {
-    width: 96px;
-  }
+@media (max-width: 640px) {
+
+    .list-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .list-head .btn {
+        width: 100%;
+    }
+
+    .dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .dialog-actions .btn {
+        width: 100%;
+    }
+
+    .toasts {
+        left: 16px;
+        right: 16px;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
