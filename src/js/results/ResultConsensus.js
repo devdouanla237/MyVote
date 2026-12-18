@@ -2,9 +2,11 @@
 export class ResultConsensus {
   static remoteResults = new Map();
   static canonical(result) {
-    return JSON.stringify({ type: result.type, totals: Object.fromEntries(Object.entries(result.totals).sort()),
+    return JSON.stringify({
+      type: result.type, totals: Object.fromEntries(Object.entries(result.totals).sort()),
       percentages: Object.fromEntries(Object.entries(result.percentages).sort()), abstentions: result.abstentions,
-      expressed: result.expressed, validBallots: result.validBallots, turnout: result.turnout });
+      expressed: result.expressed, validBallots: result.validBallots, turnout: result.turnout
+    });
   }
   static async hash(result) {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(this.canonical(result)));
@@ -16,7 +18,7 @@ export class ResultConsensus {
     const matching = peers.filter(x => x.resultHash === resultHash).length;
     return { resultHash, matching, checked: peers.length, consistent: peers.every(x => x.resultHash === resultHash) };
   }
-  static attach(router, onUpdate = () => {}) {
+  static attach(router, onUpdate = () => { }) {
     if (!router?.registerHandler) throw new Error('Routeur M1 indisponible.');
     router.registerHandler('RESULT_HASH', message => {
       const { resultHash, ledgerLength } = message.payload || {};

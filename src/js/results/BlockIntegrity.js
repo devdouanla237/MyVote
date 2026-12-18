@@ -20,8 +20,8 @@ export class BlockIntegrity {
     for (let i = 0; i < blocks.length; i++) {
       const b = blocks[i];
       if (!b || b.index !== i || !/^[a-f0-9]{64}$/.test(b.tokenHash || '') ||
-          typeof b.encryptedBallot !== 'string' || !b.encryptedBallot ||
-          !Number.isInteger(b.timestamp) || !/^[A-Za-z0-9]{16,24}$/.test(b.receiptHash || '')) {
+        typeof b.encryptedBallot !== 'string' || !b.encryptedBallot ||
+        !Number.isInteger(b.timestamp) || !/^[A-Za-z0-9]{16,24}$/.test(b.receiptHash || '')) {
         return { valid: false, invalidIndex: i, reason: 'Format de bloc invalide.' };
       }
       if (seenTokens.has(b.tokenHash)) return { valid: false, invalidIndex: i, reason: 'Jeton déjà utilisé.' };
@@ -29,7 +29,9 @@ export class BlockIntegrity {
       const expectedPrev = i === 0 ? 'GENESIS' : await this.hash(blocks[i - 1]);
       if (b.prevHash !== expectedPrev) return { valid: false, invalidIndex: i, reason: 'Empreinte précédente incorrecte.' };
     }
-    return { valid: true, invalidIndex: null, reason: 'Chaîne valide.', length: blocks.length,
-      headHash: blocks.length ? await this.hash(blocks.at(-1)) : 'GENESIS' };
+    return {
+      valid: true, invalidIndex: null, reason: 'Chaîne valide.', length: blocks.length,
+      headHash: blocks.length ? await this.hash(blocks.at(-1)) : 'GENESIS'
+    };
   }
 }

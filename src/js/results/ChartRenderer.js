@@ -11,7 +11,7 @@ export class ChartRenderer {
     const paths = rows.filter(x => x.value > 0).map(x => {
       const next = angle + x.value / total * Math.PI * 2;
       const point = a => [110 + 85 * Math.cos(a), 110 + 85 * Math.sin(a)];
-      const [x1,y1] = point(angle), [x2,y2] = point(next), large = next-angle > Math.PI ? 1 : 0;
+      const [x1, y1] = point(angle), [x2, y2] = point(next), large = next - angle > Math.PI ? 1 : 0;
       const d = `M 110 110 L ${x1} ${y1} A 85 85 0 ${large} 1 ${x2} ${y2} Z`;
       angle = next;
       return `<path d="${d}" fill="${x.color}" aria-label="${this.escape(x.label)} : ${x.value}"/>`;
@@ -21,9 +21,9 @@ export class ChartRenderer {
   }
   static bars(container, result) {
     if (!container) return;
-    const rows = result.choices.map((c,i)=>({label:c.label,value:result.totals[c.id]||0,color:this.palette[i%this.palette.length]}));
-    const max = Math.max(1,...rows.map(x=>x.value));
-    container.innerHTML = `<div class="bar-chart">${rows.map(x=>`<div class="bar-row"><span>${this.escape(x.label)}</span><div class="bar-track"><i style="width:${x.value/max*100}%;background:${x.color}"></i></div><b>${x.value}</b></div>`).join('')}</div>`;
+    const rows = result.choices.map((c, i) => ({ label: c.label, value: result.totals[c.id] || 0, color: this.palette[i % this.palette.length] }));
+    const max = Math.max(1, ...rows.map(x => x.value));
+    container.innerHTML = `<div class="bar-chart">${rows.map(x => `<div class="bar-row"><span>${this.escape(x.label)}</span><div class="bar-track"><i style="width:${x.value / max * 100}%;background:${x.color}"></i></div><b>${x.value}</b></div>`).join('')}</div>`;
   }
-  static escape(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  static escape(value) { return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 }

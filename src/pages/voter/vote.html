@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="page.title">Voter – P2P-VoteEngine</title>
+    <link rel="stylesheet" href="../../css/vote.css">
+</head>
+
+<body>
+
+    <!-- ============ EN-TÊTE (identique aux autres pages) ============ -->
+    <header class="header">
+        <a class="logo" href="../../../index.html" aria-label="P2P-VoteEngine, accueil" data-i18n-aria="header.logoAria">
+            <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="logo__name">P2P-VoteEngine</span>
+        </a>
+
+        <div class="header__actions">
+            <div class="lang lang-mobile" role="group" aria-label="Langue" data-i18n-aria="header.languageAria">
+                <button class="lang__btn is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
+                <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+
+            <div class="theme" role="group" aria-label="Thème" data-i18n-aria="header.themeAria">
+                <button class="theme__btn" type="button" data-theme-set="light" aria-label="Thème clair" aria-pressed="false">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/></svg>
+                </button>
+                <button class="theme__btn is-active" type="button" data-theme-set="dark" aria-label="Thème sombre" aria-pressed="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+                </button>
+            </div>
+
+            <button class="theme-single" id="themeSingle" type="button" aria-label="Changer de thème" data-i18n-aria="header.changeTheme">
+                <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="vote">
+
+        <!-- Chargement / erreur bloquante -->
+        <section class="vote-card" id="statusSection" aria-live="polite">
+            <p id="statusMsg" data-i18n="status.loading">Préparation du scrutin…</p>
+        </section>
+
+        <!-- Bulletin -->
+        <section class="vote-card" id="voteSection" hidden>
+            <form id="voteForm" novalidate>
+                <h1 id="voteTitle"></h1>
+                <p class="vote-desc" id="voteDesc" hidden></p>
+                <p class="vote-weight" id="weightNote" hidden></p>
+
+                <fieldset class="vote-fieldset">
+                    <legend class="hint" id="voteHint"></legend>
+                    <ul class="choices" id="choices"></ul>
+                </fieldset>
+
+                <p class="vote-error" id="voteError" role="alert" hidden></p>
+
+                <button class="btn-primary" id="submit" type="submit" disabled>
+                    <span class="spinner" id="spinner" hidden></span>
+                    <span id="label" data-i18n="actions.vote">Voter</span>
+                </button>
+
+                <p class="hint" data-i18n="vote.privacy">Votre bulletin est chiffré dans votre navigateur avant tout envoi.</p>
+            </form>
+        </section>
+
+        <!-- Reçu -->
+        <section class="vote-card" id="receiptSection" hidden>
+            <h1 data-i18n="receipt.title">Vote enregistré</h1>
+            <p class="vote-desc" data-i18n="receipt.text">Conservez ce reçu : il permet de retrouver votre bulletin dans le registre, sans révéler votre choix.</p>
+
+            <p class="receipt-code" id="receiptCode"></p>
+            <p class="hint" id="receiptMeta"></p>
+
+            <div class="receipt-actions">
+                <button type="button" class="btn-secondary" id="copyReceipt" data-i18n="receipt.copy">Copier</button>
+                <button type="button" class="btn-secondary" id="downloadReceipt" data-i18n="receipt.download">Télécharger</button>
+            </div>
+
+            <a class="back" href="../../../index.html" data-i18n="actions.back">← Retour à l'accueil</a>
+        </section>
+
+    </main>
+
+    <script type="module" src="../../js/shared/theme_lang.js"></script>
+    <script type="module" src="../../js/voter/vote-page.js"></script>
+</body>
+</html>

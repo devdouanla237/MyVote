@@ -27,8 +27,10 @@ export class TallyEngine {
         if (!block || typeof block.encryptedBallot !== 'string') throw new Error('Bloc ou bulletin absent.');
         const clear = await this.decrypt(privateKeyJwk, block.encryptedBallot);
         const ballot = this.normalizeBallot(clear);
-        decrypted.push({ index: block.index, choices: ballot.choices, weight: ballot.weight,
-          timestamp: block.timestamp, receiptHash: block.receiptHash });
+        decrypted.push({
+          index: block.index, choices: ballot.choices, weight: ballot.weight,
+          timestamp: block.timestamp, receiptHash: block.receiptHash
+        });
       } catch (error) {
         failures.push({ index: Number.isInteger(block?.index) ? block.index : -1, reason: error.message || 'Déchiffrement impossible.' });
       }

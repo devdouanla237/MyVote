@@ -2,18 +2,24 @@ import { BlockIntegrity } from './BlockIntegrity.js';
 export class MinutesExporter {
   async build({ election, blocks, results, consensus = null, failures = [] }) {
     const integrity = await BlockIntegrity.verify(blocks);
-    return { document: 'P2P-VoteEngine — Procès-verbal', version: 1, sessionId: election.sessionId || 'DEMO0001',
-      election: { title: election.title || 'Scrutin', description: election.description || '', type: election.type,
-        choices: election.choices, endAt: election.endAt || null },
-      generatedAt: new Date().toISOString(), ledger: { length: blocks.length, integrity,
-        blocks: blocks.map(b => ({ ...b })) }, results, consensus, decryptionFailures: failures };
+    return {
+      document: 'P2P-VoteEngine — Procès-verbal', version: 1, sessionId: election.sessionId || 'DEMO0001',
+      election: {
+        title: election.title || 'Scrutin', description: election.description || '', type: election.type,
+        choices: election.choices, endAt: election.endAt || null
+      },
+      generatedAt: new Date().toISOString(), ledger: {
+        length: blocks.length, integrity,
+        blocks: blocks.map(b => ({ ...b }))
+      }, results, consensus, decryptionFailures: failures
+    };
   }
   async downloadJSON(data, filename = 'proces-verbal.json') {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     this.download(blob, filename);
   }
   renderHTML(data) {
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const rows = data.results.choices.map(c => `<tr><td>${esc(c.label)}</td><td>${data.results.totals[c.id] || 0}</td><td>${data.results.percentages[c.id] || 0}%</td></tr>`).join('');
     const hashes = data.ledger.blocks.map(b => `<tr><td>${b.index}</td><td>${esc(b.prevHash)}</td><td>${esc(b.receiptHash)}</td><td>${new Date(b.timestamp).toLocaleString('fr-FR')}</td></tr>`).join('');
     return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Procès-verbal — ${esc(data.election.title)}</title><style>

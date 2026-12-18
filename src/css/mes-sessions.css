@@ -1,11 +1,5 @@
-* { box-sizing: border-box; }
+@import url("./base.css");
 
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font, "Inter", system-ui, sans-serif);
-}
 
 .sessions { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
 

@@ -24,10 +24,12 @@ export class ResultsCalculator {
     const denominator = type === 'multiple' ? votes : votes;
     const percentages = Object.fromEntries(Object.entries(totals).map(([id, n]) => [id, denominator ? Number((n / denominator * 100).toFixed(2)) : 0]));
     const registered = Math.max(0, Number(registeredVoters) || 0);
-    return { type, totals, percentages, abstentions, expressed, validBallots,
+    return {
+      type, totals, percentages, abstentions, expressed, validBallots,
       invalidBallots: ballots.length - validBallots, votes, registeredVoters: registered,
       turnout: registered ? Number((validBallots / registered * 100).toFixed(2)) : null,
       abstentionRate: registered ? Number((abstentions / registered * 100).toFixed(2)) : null,
-      choices, computedAt: new Date().toISOString() };
+      choices, computedAt: new Date().toISOString()
+    };
   }
 }

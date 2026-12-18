@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salle d'attente · P2P-VoteEngine</title>
+    <link rel="stylesheet" href="../../css/salle-attente.css">
+</head>
+
+<body>
+
+    <!-- Icônes (sprite SVG) : ids attendus par WaitingRoomPage -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-spinner" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    </svg>
+
+    <!-- ============ EN-TÊTE ============ -->
+    <header class="header">
+        <a class="logo" href="../../../index.html" aria-label="P2P-VoteEngine, accueil">
+            <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="logo__name">P2P-VoteEngine</span>
+        </a>
+
+        <div class="header__actions">
+            <div class="net" id="net" data-state="online" role="status" aria-live="polite">
+                <span class="net__dot" aria-hidden="true"></span>
+                <span class="net__label" id="netLabel">Réseau prêt · 0 pair</span>
+            </div>
+
+            <div class="lang lang-mobile" role="group" aria-label="Langue">
+                <button class="lang__btn is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
+                <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+
+            <div class="theme" role="group" aria-label="Thème">
+                <button class="theme__btn" type="button" data-theme-set="light" aria-label="Thème clair" aria-pressed="false">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/></svg>
+                </button>
+                <button class="theme__btn is-active" type="button" data-theme-set="dark" aria-label="Thème sombre" aria-pressed="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+                </button>
+            </div>
+
+            <button class="theme-single" id="themeSingle" type="button" aria-label="Changer de thème">
+                <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="room">
+
+        <!-- ===== Écran 1 : salle d'attente (hôte, maillage, synchronisation) ===== -->
+        <section class="room-card" id="screen-wait" aria-labelledby="status-text">
+
+            <div class="room-head">
+                <p class="hint">Session <code id="session-id">—</code></p>
+                <h1 id="status-text" aria-live="polite">Préparation de la connexion…</h1>
+            </div>
+
+            <div id="banner-region" aria-live="polite"></div>
+
+            <ol class="wait-steps">
+                <li class="step" data-step="host" data-status="pending">
+                    <svg class="icon"><use href="#i-clock"/></svg>
+                    <div class="step__body">
+                        <div class="step__row"><strong>Connexion à l'organisateur</strong><span class="step__badge">En attente</span></div>
+                        <p class="step__detail"></p>
+                    </div>
+                </li>
+                <li class="step" data-step="mesh" data-status="pending">
+                    <svg class="icon"><use href="#i-clock"/></svg>
+                    <div class="step__body">
+                        <div class="step__row"><strong>Maillage avec les pairs</strong><span class="step__badge">En attente</span></div>
+                        <p class="step__detail"></p>
+                        <p class="peers"><strong id="peer-count">0</strong> <span id="peer-of"></span> <span id="peer-label">pair connecté</span></p>
+                        <div id="failed-block" hidden>
+                            <p class="hint">Pairs injoignables :</p>
+                            <ul class="failed-list" id="failed-list"></ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="step" data-step="sync" data-status="pending">
+                    <svg class="icon"><use href="#i-clock"/></svg>
+                    <div class="step__body">
+                        <div class="step__row"><strong>Synchronisation du registre</strong><span class="step__badge">En attente</span></div>
+                        <p class="step__detail"></p>
+                        <div class="progress" id="progress" role="progressbar" aria-label="Synchronisation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <span class="progress__bar" id="progress-bar"></span>
+                        </div>
+                        <p class="hint" id="sync-text">En attente</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="room-actions">
+                <button type="button" class="btn-primary" id="btn-vote" hidden>Accéder au bulletin</button>
+                <button type="button" class="btn-secondary" id="btn-continue" hidden>Continuer sans eux</button>
+                <button type="button" class="btn-secondary" id="btn-retry" hidden>Réessayer</button>
+                <button type="button" class="btn-ghost" id="btn-leave">Annuler</button>
+            </div>
+        </section>
+
+        <!-- ===== Écran 2 : bulletin ===== -->
+        <section class="room-card" id="screen-vote" hidden>
+            <form id="vote-form" novalidate>
+                <h1 id="vote-title"></h1>
+                <p class="vote-desc" id="vote-desc" hidden></p>
+                <p class="vote-weight" id="vote-weight" hidden></p>
+
+                <fieldset class="vote-fieldset">
+                    <legend class="hint" id="vote-hint"></legend>
+                    <ul class="choices" id="choices"></ul>
+                </fieldset>
+
+                <p class="vote-error" id="vote-error" role="alert" hidden></p>
+
+                <button class="btn-primary" id="vote-submit" type="submit" disabled>
+                    <span class="spinner" id="vote-spinner" hidden></span>
+                    <span id="vote-label">Voter</span>
+                </button>
+
+                <p class="hint">Votre bulletin est chiffré dans votre navigateur avant tout envoi.</p>
+            </form>
+        </section>
+
+        <!-- Erreur bloquante au moment du vote (jeton refusé, scrutin clos…) -->
+        <section class="room-card" id="vote-fatal" hidden>
+            <p class="vote-error" id="vote-fatal-msg" role="alert"></p>
+            <a class="btn-ghost" href="join-session.html">← Retour</a>
+        </section>
+
+        <!-- ===== Écran 3 : reçu (ids attendus par ReceiptScreen) ===== -->
+                <!-- Reçu de vote -->
+        <section class="room-card" id="receiptSection" hidden>
+            <h1>Vote enregistré</h1>
+            <p class="vote-desc">Conservez ce reçu : il permet de retrouver votre bulletin dans le registre, sans révéler votre choix.</p>
+
+            <p class="receipt-code" id="receiptCode"></p>
+            <p class="hint" id="receiptMeta"></p>
+
+            <div class="receipt-actions">
+                <button type="button" class="btn-secondary" id="copyReceipt">Copier</button>
+                <button type="button" class="btn-secondary" id="downloadReceipt">Télécharger</button>
+            </div>
+
+            <a class="btn-ghost" href="../../../index.html">← Retour à l'accueil</a>
+        </section>
+
+    </main>
+
+    <!-- Quitter la session -->
+    <dialog class="dialog" id="leave-dialog" aria-labelledby="leave-title">
+        <h2 id="leave-title">Quitter la session ?</h2>
+        <p>Vous serez déconnecté des autres participants.</p>
+        <div class="dialog-actions">
+            <button type="button" class="btn-secondary" id="leave-stay">Rester</button>
+            <button type="button" class="btn-primary" id="leave-confirm">Quitter</button>
+        </div>
+    </dialog>
+
+    <script type="module" src="../../js/shared/theme_lang.js"></script>
+</body>
+</html>

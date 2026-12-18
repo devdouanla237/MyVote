@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title data-i18n="page.title">Rejoindre une session – P2P-VoteEngine</title>
+
+    <link rel="stylesheet" href="../../css/join.css">
+</head>
+
+<body>
+
+    <!-- ============ EN-TÊTE ============ -->
+    <header class="header">
+
+        <a class="logo" href="index.html"
+           aria-label="P2P-VoteEngine, accueil"
+           data-i18n-aria="header.logoAria">
+
+            <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </span>
+
+            <span class="logo__name">P2P-VoteEngine</span>
+        </a>
+
+        <div class="header__actions">
+
+            <!-- Sélecteur de langue -->
+            <div class="lang lang-mobile"
+                 role="group"
+                 aria-label="Langue"
+                 data-i18n-aria="header.languageAria">
+
+                <button class="lang__btn is-active"
+                        type="button"
+                        data-lang="fr"
+                        aria-pressed="true"
+                        data-i18n-aria="header.french">
+                    FR
+                </button>
+
+                <button class="lang__btn"
+                        type="button"
+                        data-lang="en"
+                        aria-pressed="false"
+                        data-i18n-aria="header.english">
+                    EN
+                </button>
+            </div>
+
+            <!-- Sélecteur de thème -->
+            <div class="theme"
+                 role="group"
+                 aria-label="Thème"
+                 data-i18n-aria="header.themeAria">
+
+                <button class="theme__btn"
+                        type="button"
+                        data-theme-set="light"
+                        aria-label="Thème clair"
+                        aria-pressed="false"
+                        data-i18n-aria="header.lightTheme">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/>
+                    </svg>
+                </button>
+
+                <button class="theme__btn is-active"
+                        type="button"
+                        data-theme-set="dark"
+                        aria-label="Thème sombre"
+                        aria-pressed="true"
+                        data-i18n-aria="header.darkTheme">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Bouton thème mobile -->
+            <button class="theme-single"
+                    id="themeSingle"
+                    type="button"
+                    aria-label="Changer de thème"
+                    data-i18n-aria="header.changeTheme">
+
+                <svg class="icon-sun" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/>
+                </svg>
+
+                <svg class="icon-moon" viewBox="0 0 24 24">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+                </svg>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- ============ CONTENU PRINCIPAL ============ -->
+    <main class="join">
+
+        <!-- Stepper desktop -->
+        <ol class="stepper"
+            data-i18n-aria="step.aria"
+            aria-label="Progression">
+
+            <li class="step is-current" aria-current="step">
+
+                <span class="step-dot">1</span>
+
+                <span data-i18n="step.1">Connexion</span>
+            </li>
+
+            <li class="step-line" aria-hidden="true"></li>
+
+            <li class="step">
+
+                <span class="step-dot">2</span>
+
+                <span data-i18n="step.2">Maillage avec les pairs</span>
+            </li>
+
+            <li class="step-line" aria-hidden="true"></li>
+
+            <li class="step">
+
+                <span class="step-dot">3</span>
+
+                <span data-i18n="step.3">Synchronisation du registre</span>
+            </li>
+
+        </ol>
+
+
+        <!-- Stepper mobile -->
+        <div class="stepper-compact">
+
+            <p data-i18n="step.compact">
+                Étape 1 sur 3 · Connexion
+            </p>
+
+            <div class="bars" aria-hidden="true">
+                <span class="is-on"></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <!-- Formulaire -->
+        <form class="join-card" id="joinForm" novalidate>
+
+            <div>
+
+                <h1 data-i18n="title">
+                    Rejoindre une session
+                </h1>
+
+                <p class="join-intro" data-i18n="intro">
+                    Saisissez le Session ID communiqué par l'organisateur et votre jeton d'accès.
+                </p>
+
+            </div>
+
+
+            <!-- Session ID -->
+            <div class="field" id="fSession">
+
+                <label for="sessionId" data-i18n="session.label">
+                    Session ID
+                </label>
+
+                <div class="input">
+
+                    <input
+                        id="sessionId"
+                        name="sessionId"
+                        type="text"
+                        maxlength="8"
+                        placeholder="EX. K7M2Q9XA"
+                        data-i18n-placeholder="session.placeholder"
+                        autocomplete="off"
+                        autocapitalize="characters"
+                        spellcheck="false"
+                        aria-describedby="sessionHint sessionErr">
+
+                    <span class="counter"
+                          id="counter"
+                          hidden>0/8</span>
+
+                </div>
+
+                <p class="hint"
+                   id="sessionHint"
+                   data-i18n="session.hint">
+
+                    8 caractères exactement, majuscules automatiques
+                </p>
+
+                <!--<p class="field-error"
+                   id="sessionErr"
+                   role="alert"
+                   hidden></p>-->
+
+            </div>
+
+
+            <!-- Jeton d'accès -->
+            <div class="field" id="fToken">
+
+                <label for="token" data-i18n="token.label">
+                    Jeton d'accès
+                </label>
+
+                <div class="input">
+
+                    <input
+                        id="token"
+                        name="token"
+                        type="password"
+                        placeholder="Collez votre jeton"
+                        data-i18n-placeholder="token.placeholder"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-describedby="tokenHint tokenErr">
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        id="showToken"
+                        aria-pressed="false"
+                        data-i18n="token.show">
+
+                        Afficher
+                    </button>
+
+                </div>
+
+                <p class="hint"
+                   id="tokenHint"
+                   data-i18n="token.hint">
+
+                    Fourni par l'organisateur, à usage unique
+                </p>
+
+                <!-- <p class="field-error"
+                   id="tokenErr"
+                   role="alert"
+                   hidden></p> -->
+
+            </div>
+
+
+            <!-- Bannière d'erreur -->
+            <div class="banner"
+                 id="banner"
+                 role="alert"
+                 hidden>
+
+                <span class="icon" aria-hidden="true"></span>
+
+                <div>
+
+                    <p id="bannerMsg"></p>
+
+                    <button
+                        type="button"
+                        class="retry"
+                        id="retry"
+                        hidden
+                        data-i18n="actions.retry">
+
+                        Réessayer
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bouton principal -->
+            <button
+                class="btn-primary"
+                id="submit"
+                type="submit"
+                disabled>
+
+                <span class="spinner"
+                      id="spinner"
+                      hidden></span>
+
+                <span id="label" data-i18n="actions.join">
+                    Rejoindre
+                </span>
+
+            </button>
+
+
+            <!-- Retour -->
+            <a class="back"
+               href="index.html"
+               data-i18n="actions.back">
+
+                ← Retour à l'accueil
+            </a>
+
+        </form>
+
+    </main>
+
+
+    <!-- Scripts -->
+    <script type="module" src="../../js/shared/theme_lang.js"></script>
+<script type="module" src="../../js/voter/JoinPage.js"></script>
+</body>
+</html>
