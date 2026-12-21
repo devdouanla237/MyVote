@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import fg from 'fast-glob';
 import { resolve } from 'node:path';
 
 export default defineConfig({

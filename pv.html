@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Génération du procès-verbal de scrutin - P2P-VoteEngine">
+    <title>Procès-verbal | P2P-VoteEngine</title>
+
+    <link rel="stylesheet" href="./src/css/results/pv.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h2>MyVote</h2>
+                <span>P2P-VoteEngine</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <a href="./index.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Tableau de bord
+            </a>
+
+            <a href="./demo-results.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Résultats
+            </a>
+
+            <a href="./pv.html" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                Procès-verbal
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="security-card">
+                <span class="security-icon">🔒</span>
+                <strong>Scrutin sécurisé</strong>
+                <p>Les données du procès-verbal sont présentées à des fins de traçabilité.</p>
+            </div>
+
+            <a href="./index.html" class="back-link">← Retour à l'accueil</a>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Scrutin / Documentation</p>
+                <h1>Procès-verbal</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="user-avatar">A</span>
+                <div>
+                    <strong>Administrateur</strong>
+                    <small>Gestion du scrutin</small>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="page-intro">
+            <div>
+                <span class="eyebrow">DOCUMENT OFFICIEL</span>
+                <h2>Génération du procès-verbal</h2>
+                <p>
+                    Consultez les informations du scrutin, vérifiez les données
+                    enregistrées et produisez un procès-verbal.
+                </p>
+            </div>
+
+            <div class="document-icon">📄</div>
+        </section>
+
+
+        <!-- STATUS -->
+        <section class="status-grid">
+
+            <article class="status-card">
+                <div class="status-card-top">
+                    <span class="status-label">État du scrutin</span>
+                    <span class="status-symbol">◉</span>
+                </div>
+                <h3 id="electionStatus">Non renseigné</h3>
+                <p>État de la session électorale</p>
+            </article>
+
+            <article class="status-card">
+                <div class="status-card-top">
+                    <span class="status-label">Bulletins enregistrés</span>
+                    <span class="status-symbol">▤</span>
+                </div>
+                <h3 id="ballotCount">--</h3>
+                <p>Nombre de blocs dans le registre</p>
+            </article>
+
+            <article class="status-card">
+                <div class="status-card-top">
+                    <span class="status-label">Intégrité</span>
+                    <span class="status-symbol">✓</span>
+                </div>
+                <h3 id="integrityStatus">À vérifier</h3>
+                <p>État de la chaîne de blocs</p>
+            </article>
+
+        </section>
+
+
+        <!-- ELECTION INFORMATION -->
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+                    <h3>Informations du scrutin</h3>
+                    <p>Informations générales associées à l'élection.</p>
+                </div>
+            </div>
+
+            <div class="information-grid">
+                <div class="information-item">
+                    <label>Intitulé du scrutin</label>
+                    <strong id="electionTitle">Non renseigné</strong>
+                </div>
+
+                <div class="information-item">
+                    <label>Identifiant de session</label>
+                    <strong id="sessionId">Non renseigné</strong>
+                </div>
+
+                <div class="information-item">
+                    <label>Type de scrutin</label>
+                    <strong id="electionType">Non renseigné</strong>
+                </div>
+
+                <div class="information-item">
+                    <label>Date de clôture</label>
+                    <strong id="closingDate">Non renseignée</strong>
+                </div>
+
+                <div class="information-item full-width">
+                    <label>Description</label>
+                    <strong id="electionDescription">Aucune description disponible.</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- INTEGRITY -->
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02</span>
+                    <h3>Vérification de l'intégrité</h3>
+                    <p>Contrôle de la cohérence des blocs du registre électoral.</p>
+                </div>
+
+                <span class="status-badge pending" id="integrityBadge">
+                    Non vérifiée
+                </span>
+            </div>
+
+            <div class="integrity-panel">
+                <div class="integrity-icon">🔐</div>
+                <div class="integrity-description">
+                    <strong id="integrityMessage">Vérification en attente</strong>
+                    <p id="integrityDetails">
+                        Lancez le contrôle pour vérifier la cohérence de la chaîne.
+                    </p>
+                </div>
+            </div>
+
+            <button class="button button-secondary" id="verifyButton" type="button">
+                Vérifier l'intégrité
+            </button>
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">03</span>
+                    <h3>Résultats du scrutin</h3>
+                    <p>Synthèse des résultats à intégrer au procès-verbal.</p>
+                </div>
+            </div>
+
+            <div class="results-placeholder" id="resultsContainer">
+                <div class="placeholder-icon">▥</div>
+                <strong>Résultats non disponibles</strong>
+                <p>
+                    Les résultats seront affichés ici lorsqu'ils auront été
+                    calculés par le module de dépouillement.
+                </p>
+                <a href="./demo-results.html" class="text-link">
+                    Accéder au dépouillement →
+                </a>
+            </div>
+        </section>
+
+
+        <!-- GENERATION -->
+        <section class="generation-card">
+            <div class="generation-content">
+                <span class="eyebrow">DERNIÈRE ÉTAPE</span>
+                <h2>Votre procès-verbal est prêt ?</h2>
+                <p>
+                    Vérifiez les informations et générez une version imprimable
+                    du document officiel.
+                </p>
+            </div>
+
+            <div class="generation-actions">
+                <button class="button button-light" id="printButton" type="button">
+                    <span>▣</span> Imprimer / PDF
+                </button>
+
+                <button class="button button-outline" id="downloadButton" type="button">
+                    ↓ Télécharger
+                </button>
+            </div>
+        </section>
+
+
+        <footer class="footer">
+            <span>© 2026 P2P-VoteEngine</span>
+            <span>Plateforme de vote électronique décentralisée</span>
+        </footer>
+
+    </main>
+</div>
+
+
+<script type="module">
+    import BlockIntegrity from "./src/js/results/BlockIntegrity.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    let integrityVerified = false;
+
+    function readStoredData() {
+        const possibleKeys = [
+            "election",
+            "currentElection",
+            "electionData",
+            "activeElection"
+        ];
+
+        for (const key of possibleKeys) {
+            try {
+                const value = localStorage.getItem(key);
+                if (value) return JSON.parse(value);
+            } catch (error) {
+                console.warn("Donnée ignorée :", key, error);
+            }
+        }
+
+        return null;
+    }
+
+    function readLedger() {
+        const possibleKeys = [
+            "ledger",
+            "blockchain",
+            "voteLedger",
+            "blocks"
+        ];
+
+        for (const key of possibleKeys) {
+            try {
+                const value = localStorage.getItem(key);
+                if (!value) continue;
+
+                const parsed = JSON.parse(value);
+
+                if (Array.isArray(parsed)) return parsed;
+                if (Array.isArray(parsed.blocks)) return parsed.blocks;
+            } catch (error) {
+                console.warn("Registre ignoré :", key, error);
+            }
+        }
+
+        return [];
+    }
+
+    function formatDate(value) {
+        if (!value) return "Non renseignée";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return String(value);
+
+        return date.toLocaleString("fr-FR");
+    }
+
+    function displayElection() {
+        const election = readStoredData();
+
+        if (!election) return;
+
+        $("electionTitle").textContent =
+            election.title || election.titre || "Non renseigné";
+
+        $("sessionId").textContent =
+            election.sessionId || election.id || "Non renseigné";
+
+        const types = {
+            single: "Vote simple",
+            multiple: "Vote multiple",
+            weighted: "Vote pondéré"
+        };
+
+        $("electionType").textContent =
+            types[election.type] || election.type || "Non renseigné";
+
+        $("closingDate").textContent =
+            formatDate(election.endDate || election.closingDate);
+
+        $("electionDescription").textContent =
+            election.description || "Aucune description disponible.";
+
+        $("electionStatus").textContent =
+            election.closed || election.status === "closed"
+                ? "Clôturé"
+                : "Non confirmé";
+    }
+
+    async function verifyIntegrity() {
+        const button = $("verifyButton");
+        const blocks = readLedger();
+
+        if (!blocks.length) {
+            $("integrityMessage").textContent = "Registre indisponible";
+            $("integrityDetails").textContent =
+                "Aucun registre compatible n'a été trouvé dans le stockage local.";
+            $("integrityStatus").textContent = "Indisponible";
+            $("integrityBadge").textContent = "Indisponible";
+            $("integrityBadge").className = "status-badge pending";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Vérification...";
+
+        try {
+            const report = await BlockIntegrity.verify(blocks);
+
+            integrityVerified = Boolean(report.valid);
+
+            $("ballotCount").textContent = blocks.length;
+
+            $("integrityStatus").textContent =
+                integrityVerified ? "Valide" : "Anomalie";
+
+            $("integrityMessage").textContent =
+                integrityVerified
+                    ? "Chaîne cohérente"
+                    : "Anomalie détectée";
+
+            $("integrityDetails").textContent =
+                report.message ||
+                (integrityVerified
+                    ? "La chaîne a passé le contrôle d'intégrité."
+                    : "Une incohérence a été détectée dans le registre.");
+
+            $("integrityBadge").textContent =
+                integrityVerified ? "Vérifiée" : "Échec";
+
+            $("integrityBadge").className =
+                integrityVerified
+                    ? "status-badge success"
+                    : "status-badge danger";
+
+            $("integrityMessage").scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            $("integrityMessage").textContent = "Erreur de vérification";
+            $("integrityDetails").textContent = error.message;
+            $("integrityStatus").textContent = "Erreur";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Vérifier l'intégrité";
+        }
+    }
+
+    function printPV() {
+        window.print();
+    }
+
+    function downloadPV() {
+        const content = document.querySelector(".main-content").innerHTML;
+
+        const html = `
+            <!DOCTYPE html>
+            <html lang="fr">
+            <head>
+                <meta charset="UTF-8">
+                <title>Procès-verbal - P2P-VoteEngine</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 35px; color: #222; }
+                    h1, h2, h3 { color: #183b65; }
+                    section { margin-bottom: 25px; }
+                    button, a { display: none; }
+                    .information-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+                    .information-item { padding: 10px; border: 1px solid #ddd; }
+                    label { display: block; color: #666; margin-bottom: 5px; }
+                    .generation-card, .footer { margin-top: 30px; }
+                </style>
+            </head>
+            <body>
+                <h1>PROCÈS-VERBAL DE SCRUTIN</h1>
+                ${content}
+            </body>
+            </html>
+        `;
+
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "proces-verbal-myvote.html";
+        link.click();
+
+        URL.revokeObjectURL(url);
+    }
+
+    $("verifyButton").addEventListener("click", verifyIntegrity);
+    $("printButton").addEventListener("click", printPV);
+    $("downloadButton").addEventListener("click", downloadPV);
+
+    displayElection();
+
+    const ledger = readLedger();
+    $("ballotCount").textContent = ledger.length || "--";
+</script>
+
+</body>
+</html>
